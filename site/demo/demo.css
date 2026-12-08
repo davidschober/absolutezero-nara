@@ -1,0 +1,25 @@
+/* Shared styles for the client-side rendering demos (layered on ../assets/style.css). */
+.demo-nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; align-items: baseline; padding: 0.7rem 1.25rem; border-bottom: 1px solid var(--rule); background: var(--card); }
+.demo-nav strong { margin-right: 0.4rem; }
+.demo-nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+.demo-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding: 0.6rem 1.25rem; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
+.toolbar label { color: var(--muted); }
+select, input[type="text"], button { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.2rem 0.5rem; max-width: 100%; }
+button { cursor: pointer; }
+.mode { color: var(--muted); }
+.mode strong { color: var(--fg); }
+.viewer-host { height: calc(100vh - 7.5rem); min-height: 26rem; position: relative; }
+.tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; padding: 1rem 0; }
+.tiles-grid figure { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 0.6rem; }
+.tiles-grid img { display: block; width: 100%; height: 11rem; object-fit: contain; border-radius: 6px;
+  background: repeating-conic-gradient(#8882 0% 25%, transparent 0% 50%) 50% / 16px 16px; }
+.tiles-grid figcaption { font-size: 0.82rem; margin-top: 0.45rem; color: var(--muted); }
+.tiles-grid figcaption code { color: var(--fg); word-break: break-all; }
+.tag { font-size: 0.75rem; }
+.tag.ok { color: #2e7d32; }
+.tag.bad { color: #c62828; }
+.mosaic { display: grid; gap: 0; width: fit-content; max-width: 100%; overflow: auto; border: 1px solid var(--rule); border-radius: 10px; padding: 0.5rem; background: var(--card); }
+.mosaic img { display: block; }
+.mosaic.gaps { gap: 2px; }
+pre { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 0.8rem 1rem; overflow-x: auto; font-size: 0.85rem; }

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image API with img tags &middot; {{TITLE_HTML}}</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="demo.css">
+{{IIIF_WASM_DEMO}}
+<script src="demo.js"></script>
+</head>
+<body>
+<main>
+  <h1 style="margin-top:1.5rem">The Image API with plain <code>&lt;img&gt;</code> tags</h1>
+  <p class="summary">
+    Every picture below is an ordinary <code>&lt;img src="&hellip;/iiif/images/{id}/{region}/{size}/{rotation}/{quality}.{format}"&gt;</code>.
+    This site is a static level 0 service on GitHub Pages, so none of these files exist except a few previews.
+    With <code>tiles: browser</code> the Service Worker renders each request in WebAssembly from the image's
+    pyramidal TIFF, using HTTP Range requests to read only the tiles it needs.
+  </p>
+  <p class="mode" id="mode"></p>
+
+  <div class="toolbar" style="padding-left:0;border:0">
+    <label for="service">Image</label><select id="service"></select>
+  </div>
+
+  <h2>Region, size, rotation, quality, format</h2>
+  <div class="tiles-grid" id="grid"></div>
+
+  <h2>Tiles assembled from separate requests</h2>
+  <p class="summary" id="mosaic-note"></p>
+  <label class="mode"><input type="checkbox" id="gaps"> show tile seams</label>
+  <div class="mosaic" id="mosaic"></div>
+
+  <h2>Try any request</h2>
+  <div class="toolbar" style="padding-left:0;border:0">
+    <input id="custom" type="text" size="44" value="pct:25,25,50,50/!600,600/0/default.jpg" aria-label="IIIF parameters">
+    <button type="button" id="go">Render</button>
+  </div>
+  <div class="tiles-grid" id="custom-out"></div>
+
+  <h2>Embed it on any page of this site</h2>
+<pre id="snippet"></pre>
+</main>
+<script>
+  Demo.nav();
+  const REQUESTS = [
+    ['full/!400,400/0/default.jpg', 'full image, best fit 400×400'],
+    ['square/300,/0/default.jpg', 'square region'],
+    ['pct:40,30,30,40/!400,400/0/default.jpg', 'percentage region'],
+    ['full/!400,400/90/default.jpg', 'rotate 90°'],
+    ['full/!400,400/!0/default.jpg', 'mirror'],
+    ['full/!360,360/22.5/default.png', 'arbitrary rotation, PNG with transparency'],
+    ['full/!400,400/0/gray.jpg', 'gray quality'],
+    ['full/!400,400/0/bitonal.png', 'bitonal quality'],
+    ['full/!400,400/0/default.webp', 'WebP output'],
+    ['full/pct:10/0/default.jpg', 'percentage size (10%)'],
+    ['full/^!600,600/0/default.jpg', 'upscaling (^)'],
+  ];
+
+  const kinds = new Map(); // url -> 'wasm' | 'cache' | 'server'
+  const labels = new Map(); // url -> [element]
+  const label = (url, el) => {
+    if (!labels.has(url)) labels.set(url, []);
+    labels.get(url).push(el);
+  };
+  if (window.IIIFWasm) {
+    IIIFWasm.onTile((e) => {
+      kinds.set(e.url, e.kind);
+      for (const el of labels.get(e.url) || []) paint(el, e.url);
+    });
+  }
+  function paint(el, url) {
+    const k = kinds.get(url);
+    const text = { wasm: 'rendered in your browser', cache: 'from the browser cache', server: 'static file' }[k];
+    if (text) el.dataset.how = text;
+    el.textContent = [el.dataset.size, el.dataset.how].filter(Boolean).join(' · ');
+  }
+
+  function card(service, params, caption) {
+    const url = `${service}/${params}`;
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<img alt="${caption}" loading="lazy"><figcaption>${caption}<br><code>${params}</code><br><span class="tag"></span></figcaption>`;
+    const img = fig.querySelector('img');
+    const tag = fig.querySelector('.tag');
+    label(url, tag);
+    img.onload = () => {
+      tag.classList.add('ok');
+      tag.dataset.size = `${img.naturalWidth}×${img.naturalHeight}`;
+      paint(tag, url);
+    };
+    img.onerror = () => {
+      tag.classList.add('bad');
+      tag.textContent = 'not available: a static level 0 service cannot compute this';
+    };
+    img.src = url;
+    return fig;
+  }
+
+  async function mosaic(service) {
+    const host = document.getElementById('mosaic');
+    const note = document.getElementById('mosaic-note');
+    host.innerHTML = '';
+    const info = await (await fetch(`${service}/info.json`)).json();
+    if (!info.tiles) {
+      note.textContent = 'This image service declares no tiles (the browser client is not active), so there is no tile grid to show.';
+      return;
+    }
+    const tile = info.tiles[0].width;
+    const factors = info.tiles[0].scaleFactors;
+    const sf = factors.find((f) => info.width / f <= 1600) || factors[factors.length - 1];
+    const scale = Math.min(1, 900 / (info.width / sf));
+    const cols = Math.ceil(info.width / (tile * sf));
+    const rows = Math.ceil(info.height / (tile * sf));
+    host.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+    note.textContent = `${cols * rows} tile requests at scale factor ${sf} (${info.width}×${info.height} image, ${tile}px tiles), exactly as a deep-zoom viewer asks for them.`;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = c * tile * sf, y = r * tile * sf;
+        const w = Math.min(tile * sf, info.width - x), h = Math.min(tile * sf, info.height - y);
+        const img = new Image();
+        img.width = Math.round((w / sf) * scale);
+        img.height = Math.round((h / sf) * scale);
+        img.alt = `tile ${c},${r}`;
+        img.src = `${service}/${x},${y},${w},${h}/${Math.ceil(w / sf)},/0/default.jpg`;
+        host.append(img);
+      }
+    }
+  }
+
+  (async () => {
+    const r = await Demo.ready();
+    document.getElementById('mode').innerHTML = Demo.modeText(r);
+    const services = await Demo.services();
+    const select = document.getElementById('service');
+    for (const s of services) select.append(new Option(s.split('/iiif/images/').pop(), s));
+    const grid = document.getElementById('grid');
+    const render = () => {
+      grid.innerHTML = '';
+      for (const [p, caption] of REQUESTS) grid.append(card(select.value, p, caption));
+      document.getElementById('custom-out').innerHTML = '';
+      mosaic(select.value).catch((e) => (document.getElementById('mosaic-note').textContent = `info.json failed: ${e}`));
+      document.getElementById('snippet').textContent =
+`<script src="${Demo.BASE}/iiif-wasm/register.js" data-sw="${Demo.BASE}/iiif-sw.js"><\/script>
+<img src="${select.value}/full/!800,800/0/default.jpg">`;
+    };
+    select.onchange = render;
+    document.getElementById('go').onclick = () => {
+      const p = document.getElementById('custom').value.trim().replace(/^\//, '');
+      document.getElementById('custom-out').prepend(card(select.value, p, 'custom'));
+    };
+    document.getElementById('gaps').onchange = (e) => document.getElementById('mosaic').classList.toggle('gaps', e.target.checked);
+    if (services.length) render();
+  })();
+</script>
+</body>
+</html>

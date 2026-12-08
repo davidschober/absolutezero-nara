@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client-side rendering demos &middot; {{TITLE_HTML}}</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="demo.css">
+{{IIIF_WASM_DEMO}}
+<script src="demo.js"></script>
+</head>
+<body>
+<main>
+  <h1 style="margin-top:1.5rem">Deep zoom from a static site</h1>
+  <p class="summary">
+    This collection is published to GitHub Pages with <code>tiles: browser</code>. Instead of thousands of
+    pre-rendered tiles, each image is one pyramidal TIFF plus a few small previews. A Service Worker
+    renders IIIF tiles in your browser with WebAssembly (the
+    <a href="https://github.com/davidschober/rust-iiif">rust-iiif</a> client), reading only the parts of the
+    TIFF it needs with HTTP Range requests.
+  </p>
+  <p class="mode" id="mode"></p>
+
+  <ul class="grid" style="padding-top:0.5rem">
+    <li class="card"><div class="card-body"><h2><a href="img.html">&lt;img&gt; tags</a></h2><p>Direct Image API URLs: regions, sizes, rotation, quality, formats, and a tile mosaic.</p></div></li>
+    <li class="card"><div class="card-body"><h2><a href="mirador.html">Mirador 4</a></h2><p>Deep zoom through OpenSeadragon, with the whole collection in the catalog.</p></div></li>
+    <li class="card"><div class="card-body"><h2><a href="clover.html">Clover IIIF</a></h2><p>The <code>&lt;clover-viewer&gt;</code> web component.</p></div></li>
+    <li class="card"><div class="card-body"><h2><a href="uv.html">Universal Viewer 4</a></h2><p>UV's OpenSeadragon-based image view.</p></div></li>
+  </ul>
+
+  <h2>What everyone else sees</h2>
+  <p class="summary">
+    The published <code>info.json</code> files stay honest level 0: previews up to the configured
+    <code>browser_fallback_size</code>, plus a link to the TIFF (a source image service). Viewers on other sites, and
+    browsers without Service Workers, show the image at that size without deep zoom. Only pages on this site
+    get the upgraded, tiled description from the worker.
+  </p>
+</main>
+<script>
+  Demo.nav();
+  Demo.ready().then((r) => (document.getElementById('mode').innerHTML = Demo.modeText(r)));
+</script>
+</body>
+</html>

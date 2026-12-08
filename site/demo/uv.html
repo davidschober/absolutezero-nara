@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Viewer demo &middot; {{TITLE_HTML}}</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/universalviewer@4.4.4/dist/uv.css">
+{{IIIF_WASM_DEMO}}
+<script src="demo.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/universalviewer@4.4.4/dist/umd/UV.js"></script>
+<style>
+  #uv { width: 100%; height: calc(100vh - 7.5rem); min-height: 26rem; }
+</style>
+</head>
+<body>
+<div id="toolbar"></div>
+<div id="uv" class="uv"></div>
+<script>
+  Demo.manifestPage((manifestId) => UV.init('uv', { manifest: manifestId, embedded: true }));
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clover demo &middot; {{TITLE_HTML}}</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="demo.css">
+{{IIIF_WASM_DEMO}}
+<script src="demo.js"></script>
+<!-- Clover's web-component build (bundles Preact; no React setup needed). -->
+<script src="https://cdn.jsdelivr.net/npm/@samvera/clover-iiif@3.17.0/dist/web-components/index.umd.js"></script>
+<style>
+  #clover { display: block; padding: 0 1.25rem; }
+  clover-viewer { display: block; min-height: 36rem; }
+</style>
+</head>
+<body>
+<div id="toolbar"></div>
+<div id="clover"></div>
+<script>
+  Demo.manifestPage((manifestId) => {
+    const viewer = document.createElement('clover-viewer');
+    // The web component JSON-parses `options`, so it must be present.
+    viewer.setAttribute('options', JSON.stringify({ informationPanel: { open: false } }));
+    viewer.setAttribute('iiif-content', manifestId);
+    document.getElementById('clover').append(viewer);
+  });
+</script>
+</body>
+</html>
