@@ -1,39 +1,23 @@
 # Metadata for this repository's IIIF collection, published at
-# /iiif/collection.json. It uses exactly the same keys as an object sidecar
-# (see originals/gradient-study.yml), and every key is optional.
+# /iiif/collection.json. Same keys as an object sidecar.
 
-label: My IIIF Collection
-summary: Images published as a static IIIF level 0 service on GitHub Pages.
+label: NARA High-Resolution TIFFs (test sample)
+summary: >-
+  Fifteen images picked at random from the Wikimedia Commons category
+  "High-resolution TIFF images from the National Archives and Records
+  Administration", published as a static IIIF level 0 service with
+  absolutezero. A test collection for the iiif-wasm browser renderer.
 
-# The label and summary above also title the browse page and the viewer.
+metadata:
+  - label: Source
+    value: <a href="https://commons.wikimedia.org/wiki/Category:High-resolution_TIFF_images_from_the_National_Archives_and_Records_Administration">Wikimedia Commons</a>
+  - label: Selection
+    value: Random sample (seed 2026) from the whole category; see sample.json
 
-# metadata:
-#   - label: Repository
-#     value: Your Organisation
-#   - label: Subject
-#     value: Photographs
+required_statement:
+  label: Attribution
+  value: U.S. National Archives and Records Administration, via Wikimedia Commons
 
-# required_statement:
-#   label: Attribution
-#   value: Provided by Your Organisation
+rights: https://creativecommons.org/publicdomain/mark/1.0/
 
-# rights: https://creativecommons.org/publicdomain/zero/1.0/
-
-# provider:
-#   - id: https://example.org
-#     label: Your Organisation
-
-# Cover image for the collection: name any object in originals/.
-# thumbnail: gradient-study
-
-# behavior: [unordered]
-# nav_date: "1846-06-01T00:00:00Z"
-
-# see_also:
-#   - id: https://example.org/collection.xml
-#     type: Dataset
-#     format: text/xml
-
-# homepage:
-#   - id: https://example.org/collections/mine
-#     label: About this collection
+behavior: [unordered]

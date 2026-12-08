@@ -1,4 +1,29 @@
-# IIIF Pages
+# absolutezero-nara
+
+**Test collection.** Fifteen images picked at random from the Wikimedia Commons
+category [High-resolution TIFF images from the National Archives and Records
+Administration](https://commons.wikimedia.org/wiki/Category:High-resolution_TIFF_images_from_the_National_Archives_and_Records_Administration)
+(about 65,000 files), published with absolutezero using `tiles: browser`.
+
+* Collection: https://davidschober.github.io/absolutezero-nara/iiif/collection.json
+* Canopy site built from it: https://davidschober.github.io/canopy-nara/
+
+`scripts/sample_nara.py` made the sample. It's a rough random sample, not a
+crawl: it jumps to random two-letter spots in the category's alphabetical listing
+(seed 2026, so reruns pick the same spots) and keeps up to 8 files from each (two spots) that
+are TIFFs under 50 MB and at least 2000 px on the long edge. Each TIFF lands in `originals/` with a
+YAML sidecar built from its Commons metadata (title, description, date, creator,
+source, licence, and a link back to the file page). `sample.json` records exactly
+which files were chosen, with their sha1s. Rerun it with
+`python3 scripts/sample_nara.py --count 15 --seed 2026`; it uses only the Python
+standard library.
+
+The images are U.S. government works, in the public domain. Everything below
+is the absolutezero template's own README.
+
+---
+
+## IIIF Pages
 
 A GitHub repository template that turns a folder of images into a **static IIIF
 Image API 3.0 level 0 service** with **IIIF Presentation 3.0 manifests**,
