@@ -58,3 +58,10 @@ thumbnail_width: 400
 #           en:
 #             - Your Organisation
 #         format: text/html
+
+# Browser client pin (overrides the builder's default). Released from
+# https://github.com/davidschober/iiif-sw; this test site gets new versions first.
+iiif_wasm:
+  version: "0.2.1"
+  sha256: 8b6b354662334a664e1463b40cbfba3eb983bd7e485cc870468652b19ff89ec5
+  url: https://github.com/davidschober/iiif-sw/releases/download/v0.2.1/iiif-sw-0.2.1.tar.gz
