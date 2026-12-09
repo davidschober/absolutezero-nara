@@ -398,3 +398,7 @@ OpenSeadragon would request and confirming the file exists.
 
 No licence is included. Add one that suits your images and your code before
 publishing.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Images in `originals/` keep their own rights statements.

@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Turn a folder of images into a static IIIF Image API 3.0 level 0 service and Presentation 3.0 manifests, published with GitHub Pages."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = [
     "pillow>=10.0",
     "pyyaml>=6.0",
