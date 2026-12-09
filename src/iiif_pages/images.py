@@ -253,7 +253,7 @@ SOURCE_NAME = "source.tif"
 # Source image service (``ImageSource1``) that tells the iiif-wasm client which
 # file to render from. Spec: the profile URI below.
 SOURCE_SERVICE_TYPE = "ImageSource1"
-SOURCE_SERVICE_PROFILE = "https://github.com/davidschober/rust-iiif/blob/main/docs/source-service.md"
+SOURCE_SERVICE_PROFILE = "https://github.com/davidschober/iiif-sw/blob/main/docs/source-service.md"
 MIN_PREVIEW_EDGE = 100
 
 

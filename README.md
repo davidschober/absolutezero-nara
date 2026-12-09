@@ -243,13 +243,13 @@ deep-zoom your images, keep `tiles: prebuilt`.
 
 **How the TIFF is advertised.** Each `info.json` lists the TIFF as a source
 image service, which the browser client (0.2 and later) looks for
-([spec](https://github.com/davidschober/rust-iiif/blob/main/docs/source-service.md)):
+([spec](https://github.com/davidschober/iiif-sw/blob/main/docs/source-service.md)):
 
 ```json
 "service": [{
   "id": ".../iiif/images/ledger/source.tif",
   "type": "ImageSource1",
-  "profile": "https://github.com/davidschober/rust-iiif/blob/main/docs/source-service.md",
+  "profile": "https://github.com/davidschober/iiif-sw/blob/main/docs/source-service.md",
   "format": "image/tiff", "width": 6000, "height": 4000
 }]
 ```
