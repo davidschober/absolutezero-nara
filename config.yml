@@ -62,6 +62,6 @@ thumbnail_width: 400
 # Browser client pin (overrides the builder's default). Released from
 # https://github.com/davidschober/iiif-sw; this test site gets new versions first.
 iiif_wasm:
-  version: "0.2.3"
-  sha256: 16d3f08ad220f5c336c8e25488fa285570fc04c1ad2df3d73ec3f87c2213a4f4
-  url: https://github.com/davidschober/iiif-sw/releases/download/v0.2.3/iiif-sw-0.2.3.tar.gz
+  version: "0.4.0"
+  sha256: 38aed9c3b065dcc5055880d9fbcb58c01300426daa1034b755c492c879be70db
+  url: https://github.com/davidschober/iiif-sw/releases/download/v0.4.0/iiif-sw-0.4.0.tar.gz
